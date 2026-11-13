@@ -29,18 +29,28 @@ public class ContentServiceImpl implements ContentService {
 
 	/**
 	 * Genera la ruta del contenido en base a sus metadatos.
+	 * Funciona tanto para guardar recursos unicos (Ejemplo: Imagen de usuario) 
+	 * como para recursos variados (Ejemplo: fotos_recinto>foto1.jpg,foto2.jpg,foto3.jpg)
 	 * @param metadata
 	 * @return
 	 */
 	protected String getPath(ContentMetadata metadata) {
-		StringBuilder buffer = new StringBuilder();
-		buffer.append(CMS_BASE_FOLDER)
-		.append("/").append(metadata.getEntityType()) // evento
-		.append("/").append(metadata.getEntityId()) // 22
-		.append("/").append(metadata.getResourceId()) // small-image
-		.append("/").append(metadata.getResourceName()) // nombre del fichero
-		.append(metadata.getFormat()); // .jpg
-		return buffer.toString();
+	    StringBuilder buffer = new StringBuilder();
+	    buffer.append(CMS_BASE_FOLDER)
+	          .append("/").append(metadata.getEntityType()) 
+	          .append("/").append(metadata.getEntityId());
+
+	    if (metadata.getResourceId() != null && !metadata.getResourceId().isBlank()) {
+	        buffer.append("/").append(metadata.getResourceId()); // ej: fotos_recinto o pfp_image
+	    }
+
+	    // Si tiene resourceName, significa que está dentro de una subcarpeta (relación 1 a N)
+	    if (metadata.getResourceName() != null && !metadata.getResourceName().isBlank()) {
+	        buffer.append("/").append(metadata.getResourceName()); // ej: foto1
+	    }
+
+	    buffer.append(metadata.getFormat());
+	    return buffer.toString();
 	}
 	
 	@Override
