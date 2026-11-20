@@ -5,7 +5,7 @@ import com.setlisto.service.impl.GroqClient;
 public class GroqClientTest {
 
 	public static void main(String[] args) {
-		String apiKey = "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";
+		String apiKey = "apikey";
 
 		try {
 			GroqClient groq = new GroqClient(apiKey);
