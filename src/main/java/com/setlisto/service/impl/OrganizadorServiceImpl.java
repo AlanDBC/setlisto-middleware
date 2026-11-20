@@ -51,11 +51,13 @@ public class OrganizadorServiceImpl implements OrganizadorService {
 			}
 			organizadorRegistrado = organizadorDAO.create(c, organizador);
 			commit = true;
+		} catch (ServiceException e) {
+			throw e;
 		} catch (DataException e) {
-			logger.error("Error de persistencia al registrar organizador {}: {}", organizador, e.getMessage());
+			logger.error("Error de persistencia al registrar organizador.", e);
 			throw new ServiceException(e);
 		} catch (Exception e) {
-			logger.error("Error registrando {}: {} ", organizador, e.getMessage(), e);
+			logger.error("Error registrando organizador.", e);
 			throw new ServiceException(e);
 		} finally {
 			JDBCUtils.close(c, commit);
@@ -101,11 +103,13 @@ public class OrganizadorServiceImpl implements OrganizadorService {
 
 			commit = true;
 			return organizador;
+		} catch (ServiceException e) {
+			throw e;
 		} catch (DataException e) {
-			logger.error("Error de persistencia al logear organizador con correo {} y contrasena {}: {}", email, password, e.getMessage());
+			logger.error("Error de persistencia al iniciar sesión de organizador.", e);
 			throw new ServiceException(e);
 		} catch (Exception e) {
-			logger.error("Error en login para {}: {}", email, e.getMessage());
+			logger.error("Error al iniciar sesión de organizador.", e);
 			throw new ServiceException(e);
 		} finally {
 			JDBCUtils.close(c, commit);

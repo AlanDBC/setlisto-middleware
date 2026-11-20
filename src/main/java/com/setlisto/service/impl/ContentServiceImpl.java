@@ -20,7 +20,9 @@ public class ContentServiceImpl implements ContentService {
 	
 	private static Logger logger = LogManager.getLogger(ContentServiceImpl.class);
 	
-	private static final String CMS_BASE_FOLDER = "c:/t/cms";
+	private static final String CMS_BASE_FOLDER = System.getProperty("os.name").toLowerCase().contains("win")
+	        ? "c:/t/cms"
+	        : "/home/2027alan/cms";
 	
 	
 	public ContentServiceImpl() { 

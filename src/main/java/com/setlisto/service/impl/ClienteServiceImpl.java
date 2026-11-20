@@ -51,11 +51,13 @@ public class ClienteServiceImpl implements ClienteService {
 			}
 			clienteRegistrado = clienteDAO.create(c, cliente);
 			commit = true;
+		} catch (ServiceException e) {
+			throw e;
 		} catch (DataException e) {
-			logger.error("Error de persistencia al registrar cliente {}: {}", cliente, e.getMessage());
+			logger.error("Error de persistencia al registrar cliente.", e);
 			throw new ServiceException(e);
 		} catch (Exception e) {
-			logger.error("Error registrando {}: {} ", cliente.getEmail(), e.getMessage());
+			logger.error("Error registrando cliente.", e);
 			throw new ServiceException(e);
 		} finally {
 			JDBCUtils.close(c, commit);
@@ -97,11 +99,13 @@ public class ClienteServiceImpl implements ClienteService {
 			}
 			
 			commit = true; 
+		} catch (ServiceException e) {
+			throw e;
 		} catch (DataException e) {
-			logger.error("Error de persistencia al logear cliente con correo {} y contrasena {}: {}", correo, contrasena, e.getMessage());
+			logger.error("Error de persistencia al iniciar sesión.", e);
 			throw new ServiceException(e);
 		} catch (Exception e) {
-			logger.error("Error en login para {}: {}", correo, e.getMessage());
+			logger.error("Error al iniciar sesión.", e);
 			throw new ServiceException(e);
 		} finally {
 			JDBCUtils.close(c, commit);
@@ -261,10 +265,10 @@ public class ClienteServiceImpl implements ClienteService {
 
 			return actualizado;
 		} catch (DataException e) {
-			logger.error("Error de persistencia al cambiar contraseña cliente con id {}, contrasena vieja {}, contrasena nueva {}: {}",id ,oldPassword, newPassword, e.getMessage());
+			logger.error("Error de persistencia al cambiar la contraseña del cliente {}.", id, e);
 			throw new ServiceException(e);
 		} catch (Exception e) {
-			logger.error("Error al actualizar contraseña para el ID {}: {}", id, e.getMessage());
+			logger.error("Error al actualizar la contraseña del cliente {}.", id, e);
 			throw new ServiceException(e);
 		} finally {
 			// Cerramos y ejecutamos commit o rollback según la variable
