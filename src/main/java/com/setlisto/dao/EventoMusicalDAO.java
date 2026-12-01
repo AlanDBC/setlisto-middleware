@@ -250,7 +250,7 @@ public class EventoMusicalDAO {
 		}
 	}
 
-	public EventoMusicalDTO create(Connection c, EventoMusicalDTO evento) throws DataException {
+	public EventoMusical create(Connection c, EventoMusical evento) throws DataException {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		try {
@@ -284,9 +284,9 @@ public class EventoMusicalDAO {
 			}
 
 			// Insercion de  sus listas asociacadas
-			insertarSubGeneros(c, evento.getId(), evento.getSubGeneros()); 
-			insertarArtistas(c, evento.getId(), evento.getArtistas());
-			eventZoneDAO.replaceByEventId(c, evento.getId(), evento.getZonas());
+//			insertarSubGeneros(c, evento.getId(), evento.getSubGeneros()); 
+//			insertarArtistas(c, evento.getId(), evento.getArtistas());
+//			eventZoneDAO.replaceByEventId(c, evento.getId(), evento.getZonas());
 
 			return findById(c, evento.getId()); // Se retorna el evento recién creado con toda su información, incluyendo las listas de artistas y subgéneros que se acaban de insertar.
 

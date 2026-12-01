@@ -34,10 +34,10 @@ public interface EventoMusicalService {
 	 * Crea un evento musical 
 	 * 
 	 * @param evento a crear
-	 * @return EventoMusicalDTO para visualizacion a detalle
+	 * @return EventoMusical creado
 	 * @throws ServiceException
 	 */
-	public EventoMusicalDTO create(EventoMusicalDTO evento) throws ServiceException;
+	public EventoMusical create(EventoMusical evento) throws ServiceException;
 
 	/**
 	 * Modifica los datos (no primordiales) de un evento musical

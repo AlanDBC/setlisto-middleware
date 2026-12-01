@@ -8,6 +8,7 @@ import org.apache.logging.log4j.Logger;
 import com.setlisto.criteria.EventoMusicalCriteria;
 import com.setlisto.dao.EventoMusicalDAO;
 import com.setlisto.model.DataException;
+import com.setlisto.model.EventoMusical;
 import com.setlisto.model.EventoMusicalDTO;
 import com.setlisto.model.Results;
 import com.setlisto.service.EventoMusicalService;
@@ -67,13 +68,13 @@ public class EventoMusicalServiceImpl implements EventoMusicalService {
 	}
 
 	@Override
-	public EventoMusicalDTO create(EventoMusicalDTO evento) throws ServiceException {
+	public EventoMusical create(EventoMusical evento) throws ServiceException {
 		Connection c = null;
 		boolean commit = false;
 		try {
 			c = JDBCUtils.getConnection();
 			c.setAutoCommit(false);
-			EventoMusicalDTO creado = eventoMusicalDAO.create(c, evento);
+			EventoMusical creado = eventoMusicalDAO.create(c, evento);
 			commit = true;
 			return creado;
 		} catch (DataException e) {
